@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">KasirSheet</string>
+    <string name="nav_pos">Kasir</string>
+    <string name="nav_inventory">Barang</string>
+    <string name="nav_sheet">Sheet</string>
+    <string name="nav_report">Laporan</string>
+    <string name="cd_app_logo">Logo KasirSheet</string>
+    <string name="cd_empty_inventory">Ilustrasi gudang dan catatan barang kosong</string>
+    <string name="cd_sheet_banner">Ilustrasi sinkronisasi spreadsheet dan kasir</string>
+    <string name="cd_add_product">Tambah barang baru</string>
+    <string name="cd_search_clear">Hapus pencarian</string>
+    <string name="cd_cart_button">Buka keranjang belanja</string>
+    <string name="cd_decrease_qty">Kurangi jumlah</string>
+    <string name="cd_increase_qty">Tambah jumlah</string>
+    <string name="cd_delete_item">Hapus item</string>
+    <string name="cd_edit_item">Edit item</string>
+    <string name="cd_export_excel">Ekspor ke Excel</string>
+    <string name="cd_import_sheet">Impor dari Excel atau CSV</string>
+    <string name="cd_sync_google_sheet">Sinkronisasi Google Sheets</string>
+    <string name="cd_share_file">Bagikan file spreadsheet</string>
+    <string name="cd_close_dialog">Tutup dialog</string>
+</resources>

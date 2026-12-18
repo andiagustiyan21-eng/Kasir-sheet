@@ -1,0 +1,6 @@
+{
+  "name": "KasirSheet",
+  "description": "Aplikasi kasir ringan untuk pencatatan barang, transaksi penjualan, dan manajemen data terhubung dengan spreadsheet dan Excel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
