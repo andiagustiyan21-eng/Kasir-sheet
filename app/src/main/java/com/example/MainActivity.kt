@@ -1,10 +1,15 @@
 package com.example
 
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
+import android.graphics.Color as AndroidColor
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.OpenableColumns
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -50,8 +55,10 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -60,6 +67,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -98,6 +106,9 @@ import java.util.Locale
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.decorView.isForceDarkAllowed = false
+        }
         enableEdgeToEdge()
         setContent {
             KasirSheetApp()
@@ -132,6 +143,23 @@ fun KasirSheetApp() {
         AppDarkMode.LIGHT -> false
         AppDarkMode.DARK -> true
         AppDarkMode.SYSTEM -> isSystemInDarkTheme()
+    }
+
+    val activity = remember(context) { context.findComponentActivity() }
+    DisposableEffect(activity, isCurrentlyDark) {
+        activity?.enableEdgeToEdge(
+            statusBarStyle = if (isCurrentlyDark) {
+                SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+            } else {
+                SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+            },
+            navigationBarStyle = if (isCurrentlyDark) {
+                SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+            } else {
+                SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+            }
+        )
+        onDispose {}
     }
 
     val exportXlsxLauncher = rememberLauncherForActivityResult(
@@ -226,10 +254,16 @@ fun KasirSheetApp() {
 
         Scaffold(
             modifier = Modifier.fillMaxSize(),
+            containerColor = MaterialTheme.colorScheme.background,
+            contentColor = MaterialTheme.colorScheme.onBackground,
             contentWindowInsets = WindowInsets.safeDrawing,
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
             topBar = {
-                Surface(shadowElevation = 1.dp) {
+                Surface(
+                    color = MaterialTheme.colorScheme.surface,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    shadowElevation = 1.dp
+                ) {
                     Column {
                         TopAppBar(
                             title = {
@@ -237,6 +271,7 @@ fun KasirSheetApp() {
                                     Text(
                                         text = uiState.settings.storeName,
                                         style = MaterialTheme.typography.titleLarge,
+                                        color = MaterialTheme.colorScheme.onSurface,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -309,7 +344,11 @@ fun KasirSheetApp() {
                                 }
                             },
                             colors = TopAppBarDefaults.topAppBarColors(
-                                containerColor = MaterialTheme.colorScheme.surface
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+                                titleContentColor = MaterialTheme.colorScheme.onSurface,
+                                actionIconContentColor = MaterialTheme.colorScheme.onSurface
                             )
                         )
                         if (uiState.isBusy) {
@@ -320,7 +359,17 @@ fun KasirSheetApp() {
             },
             bottomBar = {
                 if (!useRail) {
-                    NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+                    NavigationBar(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        contentColor = MaterialTheme.colorScheme.onSurface
+                    ) {
+                        val navBarItemColors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            selectedTextColor = MaterialTheme.colorScheme.primary,
+                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                         navItems.forEach { item ->
                             val selected = currentDestination == item.destination
                             val badgeCount = when (item.destination) {
@@ -340,6 +389,7 @@ fun KasirSheetApp() {
                                     )
                                 },
                                 label = { Text(item.label, maxLines = 1) },
+                                colors = navBarItemColors,
                                 modifier = Modifier.testTag(item.testTag)
                             )
                         }
@@ -355,8 +405,16 @@ fun KasirSheetApp() {
                 if (useRail) {
                     NavigationRail(
                         containerColor = MaterialTheme.colorScheme.surface,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.fillMaxHeight()
                     ) {
+                        val navRailItemColors = NavigationRailItemDefaults.colors(
+                            selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            selectedTextColor = MaterialTheme.colorScheme.primary,
+                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                         Column(
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
@@ -381,6 +439,7 @@ fun KasirSheetApp() {
                                         )
                                     },
                                     label = { Text(item.label, maxLines = 1) },
+                                    colors = navRailItemColors,
                                     modifier = Modifier.testTag(item.testTag)
                                 )
                             }
@@ -510,7 +569,8 @@ private fun NavIconWithBadge(
         BadgedBox(
             badge = {
                 Badge(
-                    containerColor = if (isAlert) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
+                    containerColor = if (isAlert) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
+                    contentColor = if (isAlert) MaterialTheme.colorScheme.onTertiary else MaterialTheme.colorScheme.onPrimary
                 ) {
                     Text(badgeCount.toString())
                 }
@@ -534,4 +594,10 @@ private fun resolveDisplayName(context: android.content.Context, uri: Uri): Stri
         }
     }
     return name
+}
+
+private tailrec fun Context.findComponentActivity(): ComponentActivity? = when (this) {
+    is ComponentActivity -> this
+    is ContextWrapper -> baseContext.findComponentActivity()
+    else -> null
 }

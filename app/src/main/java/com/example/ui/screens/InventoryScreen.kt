@@ -227,6 +227,9 @@ fun InventoryScreen(
     productToDelete?.let { target ->
         AlertDialog(
             onDismissRequest = { productToDelete = null },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            titleContentColor = MaterialTheme.colorScheme.onSurface,
+            textContentColor = MaterialTheme.colorScheme.onSurface,
             title = { Text("Hapus Barang?") },
             text = { Text("Barang '${target.name}' (${target.sku}) akan dihapus dari katalog dan tabel.") },
             confirmButton = {
@@ -259,6 +262,7 @@ private fun InventoryStatTile(
         modifier = modifier,
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
@@ -272,6 +276,7 @@ private fun InventoryStatTile(
             Text(
                 text = value,
                 style = MonoPriceStyle.copy(fontSize = MaterialTheme.typography.titleSmall.fontSize),
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -289,7 +294,10 @@ private fun InventoryItemCard(
     Card(
         shape = MaterialTheme.shapes.medium,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface
+        ),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
@@ -359,6 +367,7 @@ private fun InventoryItemCard(
             Text(
                 text = product.name,
                 style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.SemiBold
             )
 
@@ -386,6 +395,11 @@ private fun InventoryItemCard(
                         MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.7f)
                     } else {
                         MaterialTheme.colorScheme.background
+                    },
+                    contentColor = if (product.isLowStock) {
+                        MaterialTheme.colorScheme.onTertiaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onBackground
                     },
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                 ) {

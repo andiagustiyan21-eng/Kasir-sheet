@@ -132,6 +132,7 @@ fun EmptyCatalogPrompt(
         Text(
             text = title,
             style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onBackground,
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -218,7 +219,9 @@ fun ProductEditorSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        contentColor = MaterialTheme.colorScheme.onSurface
     ) {
         Column(
             modifier = Modifier
@@ -245,6 +248,7 @@ fun ProductEditorSheet(
             if (errorMsg != null) {
                 Surface(
                     color = MaterialTheme.colorScheme.errorContainer,
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
                     shape = MaterialTheme.shapes.small
                 ) {
                     Text(
@@ -356,6 +360,7 @@ fun ProductEditorSheet(
             if (sellPrice > 0L) {
                 Surface(
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     shape = MaterialTheme.shapes.small,
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -463,7 +468,10 @@ fun ReceiptDialog(
     Dialog(onDismissRequest = onDismiss) {
         Card(
             shape = MaterialTheme.shapes.large,
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.onSurface
+            )
         ) {
             Column(
                 modifier = Modifier
@@ -483,7 +491,11 @@ fun ReceiptDialog(
                             tint = MaterialTheme.colorScheme.primary
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Struk Transaksi", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "Struk Transaksi",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
                     }
                     IconButton(onClick = onDismiss) {
                         Icon(Icons.Default.Close, contentDescription = stringResource(R.string.cd_close_dialog))
@@ -492,6 +504,7 @@ fun ReceiptDialog(
 
                 Surface(
                     color = MaterialTheme.colorScheme.background,
+                    contentColor = MaterialTheme.colorScheme.onBackground,
                     shape = MaterialTheme.shapes.medium,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
@@ -599,9 +612,16 @@ fun ImportPreviewDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        titleContentColor = MaterialTheme.colorScheme.onSurface,
+        textContentColor = MaterialTheme.colorScheme.onSurface,
         title = {
             Column {
-                Text("Pratinjau Impor Sheet", style = MaterialTheme.typography.titleLarge)
+                Text(
+                    "Pratinjau Impor Sheet",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
                 Text(
                     "${preview.products.size} barang terbaca dari ${preview.sourceLabel}",
                     style = MaterialTheme.typography.bodySmall,
@@ -613,7 +633,8 @@ fun ImportPreviewDialog(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     "Pilih 'Gabung / Update' untuk memperbarui barang dengan SKU yang sama dan menambah barang baru.",
-                    style = MaterialTheme.typography.bodySmall
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Box(
                     modifier = Modifier
@@ -637,15 +658,16 @@ fun ImportPreviewDialog(
                         }
                         itemsIndexed(preview.products.take(40)) { index, item ->
                             val bg = if (index % 2 == 0) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.background
+                            val cellFg = if (index % 2 == 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onBackground
                             Row(
                                 modifier = Modifier
                                     .background(bg)
                                     .padding(vertical = 7.dp, horizontal = 8.dp)
                             ) {
-                                Text(item.sku, style = MonoCellStyle, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(86.dp))
-                                Text(item.name, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(150.dp))
-                                Text(formatNumber(item.sellPrice), style = MonoCellStyle, modifier = Modifier.width(90.dp))
-                                Text(item.stock.toString(), style = MonoCellStyle, modifier = Modifier.width(56.dp))
+                                Text(item.sku, style = MonoCellStyle, color = cellFg, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(86.dp))
+                                Text(item.name, style = MaterialTheme.typography.bodySmall, color = cellFg, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(150.dp))
+                                Text(formatNumber(item.sellPrice), style = MonoCellStyle, color = cellFg, modifier = Modifier.width(90.dp))
+                                Text(item.stock.toString(), style = MonoCellStyle, color = cellFg, modifier = Modifier.width(56.dp))
                             }
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         }
@@ -728,7 +750,10 @@ fun ThemeAndOfflineDialog(
     Dialog(onDismissRequest = onDismiss) {
         Card(
             shape = MaterialTheme.shapes.large,
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.onSurface
+            )
         ) {
             Column(
                 modifier = Modifier
@@ -812,6 +837,7 @@ fun ThemeAndOfflineDialog(
                 Surface(
                     shape = MaterialTheme.shapes.medium,
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                    contentColor = MaterialTheme.colorScheme.onSurface,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
                     Row(
@@ -874,6 +900,7 @@ private fun ThemePresetCard(
         onClick = onClick,
         shape = MaterialTheme.shapes.medium,
         color = if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f) else MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onSurface,
         border = BorderStroke(
             width = if (selected) 2.dp else 1.dp,
             color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
@@ -906,6 +933,7 @@ private fun ThemePresetCard(
             Text(
                 text = preset.label,
                 style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.Bold
             )
             Text(

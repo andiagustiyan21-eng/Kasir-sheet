@@ -146,7 +146,10 @@ fun SpreadsheetScreen(
         // Top Excel & Google Sheets Connection Hub
         Card(
             shape = MaterialTheme.shapes.medium,
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.onSurface
+            ),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             modifier = Modifier
                 .fillMaxWidth()
@@ -264,7 +267,8 @@ fun SpreadsheetScreen(
         // Workbook Sheet Tabs
         TabRow(
             selectedTabIndex = selectedTab.ordinal,
-            containerColor = MaterialTheme.colorScheme.surface
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.primary
         ) {
             SheetTab.entries.forEach { tab ->
                 val countLabel = when (tab) {
@@ -274,6 +278,8 @@ fun SpreadsheetScreen(
                 }
                 Tab(
                     selected = selectedTab == tab,
+                    selectedContentColor = MaterialTheme.colorScheme.primary,
+                    unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     onClick = {
                         selectedTab = tab
                         sortColIndex = -1
@@ -335,6 +341,7 @@ fun SpreadsheetScreen(
 
         Surface(
             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+            contentColor = MaterialTheme.colorScheme.onSurface,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             modifier = Modifier
                 .fillMaxWidth()
@@ -367,6 +374,7 @@ fun SpreadsheetScreen(
                     Text(
                         text = formulaText,
                         style = MonoCellStyle,
+                        color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -649,6 +657,7 @@ private fun SheetCell(
         Text(
             text = text,
             style = if (bold) MonoCellStyle.copy(fontWeight = FontWeight.Bold) else MonoCellStyle,
+            color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -688,12 +697,16 @@ private fun GoogleSheetLinkDialog(
     var urlText by remember(initialUrl) { mutableStateOf(initialUrl) }
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        titleContentColor = MaterialTheme.colorScheme.onSurface,
+        textContentColor = MaterialTheme.colorScheme.onSurface,
         title = { Text("Hubungkan Google Sheets") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
                     "Tempel link Google Sheets Anda (setel akses Bagikan ke 'Siapa saja yang memiliki link dapat melihat'). Aplikasi akan mengimpor & memperbarui data barang otomatis.",
-                    style = MaterialTheme.typography.bodySmall
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 OutlinedTextField(
                     value = urlText,

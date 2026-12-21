@@ -149,6 +149,8 @@ fun CashierScreen(
                     modifier = Modifier
                         .weight(0.95f)
                         .fillMaxHeight(),
+                    color = MaterialTheme.colorScheme.surface,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
                     tonalElevation = 2.dp,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
@@ -192,6 +194,7 @@ fun CashierScreen(
                             .testTag("open_cart_bar"),
                         shape = RoundedCornerShape(16.dp),
                         color = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary,
                         shadowElevation = 6.dp
                     ) {
                         Row(
@@ -236,7 +239,9 @@ fun CashierScreen(
                 val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
                 ModalBottomSheet(
                     onDismissRequest = { showCartSheet = false },
-                    sheetState = sheetState
+                    sheetState = sheetState,
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
                     CheckoutPanel(
                         cart = uiState.cart,
@@ -357,7 +362,10 @@ private fun ProductPosGrid(
                         MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
                     } else {
                         MaterialTheme.colorScheme.surface
-                    }
+                    },
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                    disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                 ),
                 modifier = Modifier.testTag("pos_product_card_${product.sku}")
             ) {
@@ -407,6 +415,7 @@ private fun ProductPosGrid(
                     Text(
                         text = product.name,
                         style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.height(40.dp)
@@ -446,6 +455,7 @@ private fun ProductPosGrid(
                                 Text(
                                     text = inCartQty.toString(),
                                     style = MonoPriceStyle,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.padding(horizontal = 2.dp)
                                 )
                                 IconButton(
@@ -537,6 +547,7 @@ private fun CheckoutPanel(
                 Surface(
                     shape = MaterialTheme.shapes.small,
                     color = MaterialTheme.colorScheme.background,
+                    contentColor = MaterialTheme.colorScheme.onBackground,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
                     Row(
